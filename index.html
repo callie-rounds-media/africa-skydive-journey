@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Never Been Jumped · A helicopter skydive journey across Africa</title>
+<meta name="description" content="A helicopter skydive journey across Africa, December 2026 to February 2027.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0907">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<script>
+  /* ?pdf=1 gives a static, fully revealed version for the PDF export */
+  if (/[?&]pdf=1/.test(location.search)) document.documentElement.classList.add('pdf');
+</script>
+<style>
+  :root{
+    --ink:#0b0907; --night:#14100b; --dune:#e8924a; --ember:#c8551f; --sand:#f3dfc1; --atlantic:#7fc3d1;
+    --mute:rgba(243,223,193,.62); --faint:rgba(243,223,193,.16);
+    /* light closing slide uses the house tokens */
+    --background:#f6f4ef; --foreground:#17170f; --border:#e6e2d6; --muted-ink:#6b6a60; --accent-green:#2e7d6f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--ink)}
+  body{background:var(--ink);color:#fff;font-family:"Sora",Helvetica,Arial,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  section[id]{scroll-margin-top:56px}
+
+  /* film grain */
+  body:after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.055;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 1.2s steps(4) infinite}
+  @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+
+  /* fixed chrome: top bar with the live altitude, and the fall line on the right edge */
+  .bar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:22px 32px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;mix-blend-mode:difference;pointer-events:none}
+  .bar b{font-weight:500}
+  .bar .alt{font-variant-numeric:tabular-nums;font-weight:400}
+  .bar .alt i{font-style:normal;opacity:.6;margin-right:8px}
+  #wind{position:fixed;inset:0;z-index:0;pointer-events:none}
+  #fall{position:fixed;right:20px;top:50%;height:46vh;width:1px;transform:translateY(-50%);z-index:39;background:linear-gradient(180deg,transparent,rgba(243,223,193,.35) 12%,rgba(243,223,193,.35) 88%,transparent);pointer-events:none;transition:opacity .4s}
+  #fall .me{position:absolute;left:0;top:0;width:22px;height:30px;margin:-22px 0 0 -11px;will-change:transform}
+  #fall .me svg{width:100%;height:100%;overflow:visible}
+  #fall .me .dot{fill:var(--dune);filter:drop-shadow(0 0 6px var(--dune))}
+  #fall .me .streak{stroke:var(--dune);stroke-width:1.2;opacity:.7}
+  #fall .me .canopy{fill:none;stroke:var(--sand);stroke-width:1.4;opacity:0;transition:opacity .4s}
+  #fall.open .me .canopy{opacity:1}
+  #fall.open .me .streak{opacity:0}
+  #fall.light{background:linear-gradient(180deg,transparent,rgba(23,23,15,.3) 12%,rgba(23,23,15,.3) 88%,transparent)}
+  #fall.light .me .canopy{stroke:var(--foreground)}
+  #fall.light .me .dot{fill:var(--accent-green);filter:none}
+
+  .slide{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:120px 32px;z-index:1}
+  .slide.photo{background:var(--ink)}
+  .inner{width:100%;max-width:1280px;margin:0 auto;position:relative;z-index:3}
+  .frame,.bg,.shade,.cover{position:absolute;inset:0}
+  .bg{z-index:0}
+  .bg img{width:100%;height:100%;object-fit:cover;will-change:transform}
+  .shade{z-index:1}
+  .cover{z-index:2;display:none;pointer-events:none}
+  html.gs .cover{display:block}
+
+  h1,h2{font-weight:200;letter-spacing:-.04em;line-height:.98}
+  h1{font-size:clamp(52px,8.4vw,136px)}
+  h2{font-size:clamp(38px,6.2vw,98px)}
+  .it{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:300;letter-spacing:-.03em;background:linear-gradient(180deg,#fff 0%,var(--sand) 38%,var(--dune) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+  .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--dune);margin-bottom:26px;font-weight:500}
+  .line{font-size:clamp(15px,1.35vw,19px);color:rgba(255,255,255,.82);max-width:470px;margin-top:26px;line-height:1.55}
+  .photo .eyebrow{color:#fff;opacity:.92;text-shadow:0 1px 14px rgba(11,9,7,.6)}
+  .photo h2,.photo .line{text-shadow:0 2px 30px rgba(11,9,7,.45)}
+  .cap{position:absolute;left:32px;bottom:28px;z-index:3;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+  .photo.right .cap{left:auto;right:56px}
+
+  /* reveal */
+  .r{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
+  .in .r,.r.in{opacity:1;transform:none;filter:none}
+  .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+
+  /* 01 hero */
+  #hero{padding:0}
+  #hero .frame{overflow:hidden}
+  #hero .bg img{object-position:100% 50%;transform:scale(1.12);transform-origin:0% 50%}
+  #hero .shade{background:linear-gradient(90deg,rgba(11,9,7,.72) 0%,rgba(11,9,7,.28) 42%,rgba(11,9,7,0) 62%),linear-gradient(0deg,rgba(11,9,7,.7),rgba(11,9,7,0) 38%)}
+  #hero .inner{padding:0 32px}
+  .tag{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 16px;margin-bottom:34px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(11,9,7,.28)}
+  .tag i{width:6px;height:6px;border-radius:50%;background:var(--dune);box-shadow:0 0 10px var(--dune)}
+  .wx{display:inline-block;white-space:nowrap}
+  .ch,.wd{display:inline-block;will-change:transform,opacity}
+  .wd{margin-right:.24em}
+  .scrollcue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:3;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.7);display:flex;flex-direction:column;align-items:center;gap:10px}
+  .scrollcue:after{content:"";width:1px;height:44px;background:linear-gradient(180deg,var(--dune),transparent);animation:cue 1.8s ease-in-out infinite}
+  @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* 02 tagline */
+  #tagline{background:radial-gradient(70% 55% at 50% 108%,rgba(200,85,31,.38),rgba(11,9,7,0) 70%)}
+  #tagline h2{font-size:clamp(34px,5.6vw,88px);max-width:1100px}
+
+  /* photo slides */
+  .photo .shade{background:linear-gradient(90deg,rgba(11,9,7,.82) 0%,rgba(11,9,7,.4) 40%,rgba(11,9,7,0) 64%),linear-gradient(0deg,rgba(11,9,7,.55),rgba(11,9,7,0) 30%)}
+  .photo.right .shade{background:linear-gradient(270deg,rgba(11,9,7,.88) 0%,rgba(11,9,7,.62) 34%,rgba(11,9,7,0) 62%),linear-gradient(0deg,rgba(11,9,7,.55),rgba(11,9,7,0) 30%)}
+  .photo.right .inner>*{margin-left:auto;max-width:520px}
+  .photo.right .inner{display:flex;flex-direction:column;align-items:flex-end}
+  .photo.right .inner>*{width:100%}
+  #dunes .bg img{object-position:30% 50%}
+  #dunes .inner>*{margin-left:auto}
+  #coast .bg img{object-position:50% 50%}
+  #wine .bg img{object-position:40% 50%}
+  #cape .bg img{object-position:30% 50%}
+
+  /* covers: each location arrives its own way */
+  .cover svg{position:absolute;width:100%;height:100%}
+  .cover path.fill{fill:var(--ink)}
+  .cover path.edge{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
+  .cover.rise{inset:-35% 0 auto 0;height:150%}
+  .cover.rise .edge{stroke:var(--dune);filter:drop-shadow(0 0 8px var(--dune))}
+  .cover.wash{inset:0 auto 0 -35%;width:150%}
+  .cover.wash .edge{stroke:#fff;opacity:.85;filter:drop-shadow(0 0 10px var(--atlantic))}
+  .cover.rows{inset:-25% -35%;transform:skewX(-16deg)}
+  html.gs .cover.rows{display:flex}
+  .cover.rows i{flex:1;background:var(--ink);margin-right:-1px;transform-origin:0 50%;border-left:1px solid rgba(232,146,74,.35)}
+  .cover.door i{position:absolute;top:0;bottom:0;width:50.5%;background:var(--ink)}
+  .cover.door i:first-child{left:0;border-right:1px solid rgba(243,223,193,.3)}
+  .cover.door i:last-child{right:0;border-left:1px solid rgba(243,223,193,.3)}
+
+  /* 04 route */
+  #route{background:radial-gradient(60% 60% at 78% 50%,rgba(127,195,209,.10),rgba(11,9,7,0) 70%)}
+  .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+  .stops{margin-top:36px;display:grid;gap:0;max-width:400px}
+  .stops div{display:flex;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid var(--faint);font-size:16px;color:rgba(255,255,255,.34);transition:color .5s}
+  .stops div:last-child{border-bottom:1px solid var(--faint)}
+  .stops b{font-weight:400;font-size:11px;letter-spacing:.18em;color:inherit;width:22px}
+  .stops span{margin-left:auto;font-size:12px;color:inherit;opacity:.8}
+  .stops div.on{color:#fff}
+  .stops div.on b{color:var(--dune)}
+  #map{width:100%;height:auto;max-height:78vh;overflow:visible}
+  #map .land{fill:url(#landg);stroke:rgba(243,223,193,.6);stroke-width:1.2}
+  #map .border{fill:none;stroke:rgba(243,223,193,.22);stroke-width:1;stroke-dasharray:3 5}
+  #map .country{font-size:12px;letter-spacing:.34em;fill:rgba(243,223,193,.3);font-weight:400}
+  #map .sea{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:17px;fill:rgba(127,195,209,.5)}
+  #map .ghost{fill:none;stroke:rgba(243,223,193,.14);stroke-width:1.5;stroke-dasharray:2 6}
+  #map #rt{fill:none;stroke:url(#rtg);stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(232,146,74,.9))}
+  #map .stop circle{fill:var(--ink);stroke:rgba(243,223,193,.5);stroke-width:1.4;transition:fill .4s,stroke .4s}
+  #map .stop text{font-size:17px;fill:rgba(255,255,255,.38);transition:fill .4s}
+  #map .stop .n{font-size:11px;letter-spacing:.16em;fill:rgba(232,146,74,.5)}
+  #map .stop.on circle{fill:var(--dune);stroke:#fff;filter:drop-shadow(0 0 8px var(--dune))}
+  #map .stop.on text{fill:#fff}
+  #map .stop.on .n{fill:var(--dune)}
+  #map #tip{fill:#fff;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 16px var(--dune))}
+
+  /* 06 helicopter */
+  #heli{background:radial-gradient(70% 60% at 30% 0%,rgba(232,146,74,.16),rgba(11,9,7,0) 70%)}
+  #scene{width:100%;height:auto;max-height:76vh;overflow:visible}
+  #scene .ground{fill:none;stroke:rgba(232,146,74,.7);stroke-width:1.5}
+  #scene .groundfill{fill:url(#gg)}
+  #scene .hl{fill:var(--sand)}
+  #scene .rotor{fill:var(--sand);transform-box:fill-box;transform-origin:50% 50%;animation:spin .16s linear infinite alternate}
+  @keyframes spin{from{transform:scaleX(1)}to{transform:scaleX(.12)}}
+  #scene #trail{fill:none;stroke:var(--dune);stroke-width:1.6;stroke-dasharray:2 7;stroke-linecap:round}
+  #scene #jumper .body{fill:var(--dune);filter:drop-shadow(0 0 6px var(--dune))}
+  #scene #jumper .can{fill:rgba(243,223,193,.92)}
+  #scene #jumper .ln{stroke:rgba(243,223,193,.7);stroke-width:.8;fill:none}
+  #scene .lab{font-size:15px;fill:rgba(255,255,255,.8)}
+  #scene .lab tspan{fill:var(--dune);font-size:12px;letter-spacing:.18em}
+  #scene .lab tspan.v{fill:rgba(255,255,255,.85);font-size:18px;letter-spacing:0}
+  #scene .tick{stroke:rgba(243,223,193,.3);stroke-width:1}
+
+  /* 08 who */
+  #who{background:radial-gradient(60% 55% at 12% 100%,rgba(200,85,31,.25),rgba(11,9,7,0) 70%)}
+  #who .split{grid-template-columns:1.25fr .75fr;align-items:end}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px;max-width:680px}
+  .stat{border-top:1px solid var(--faint);padding-top:18px}
+  .stat b{display:block;font-weight:200;font-size:clamp(30px,4.4vw,68px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+  .stat>span{display:block;margin-top:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+  .real{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;max-height:66vh;margin-left:auto;width:100%;max-width:400px}
+  .real img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.1);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+  .in .real img{transform:scale(1)}
+  .real:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,9,7,.7),transparent 42%)}
+  .real span{position:absolute;left:18px;bottom:15px;z-index:1;font-size:12px;color:rgba(255,255,255,.9)}
+
+  /* 10 close */
+  #close{background:var(--background);color:var(--foreground);flex-direction:column;justify-content:center}
+  #close .eyebrow{color:var(--accent-green)}
+  #close h2{color:var(--foreground)}
+  #close .it{background:linear-gradient(180deg,#17170f 0%,var(--accent-green) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #close .line{color:#3a3a30;max-width:520px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+  .pills span{border:1px solid rgba(23,23,15,.2);border-radius:999px;padding:8px 15px;font-size:13px;background:rgba(255,255,255,.5)}
+  .sign{margin-top:40px;font-size:15px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+  .sign a{color:var(--accent-green);font-weight:500;text-underline-offset:4px}
+  .sign a.btn{background:var(--foreground);color:var(--background);text-decoration:none;border-radius:999px;padding:13px 24px;font-size:14px;font-weight:400;transition:background .3s}
+  .sign a.btn:hover{background:var(--accent-green)}
+  #landing{position:absolute;right:5%;top:0;bottom:0;width:min(40vw,560px);z-index:1;pointer-events:none}
+  #landing svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  #landing .gl{stroke:rgba(23,23,15,.35);stroke-width:1;fill:none}
+  #landing .can{fill:var(--accent-green)}
+  #landing .ln{stroke:rgba(23,23,15,.5);stroke-width:.7;fill:none}
+  #landing .bd{fill:var(--foreground)}
+  #landing .pth{fill:none;stroke:rgba(23,23,15,.28);stroke-width:1;stroke-dasharray:2 6}
+  #lander{transform:translate(40px,60px);transition:transform 3.2s cubic-bezier(.3,.1,.2,1) .3s}
+  .in #lander{transform:translate(210px,418px)}
+  .note{position:absolute;left:32px;right:32px;bottom:24px;z-index:3;font-size:11.5px;color:var(--muted-ink);max-width:1280px;margin:0 auto}
+
+  @media (max-width:900px){
+    .split,#who .split{grid-template-columns:1fr;gap:28px}
+    #route .split>div:first-child{order:2}
+    .stops{display:none}
+    #map{max-height:50svh;margin:0 auto}
+    #heli .split>div:first-child{order:2}
+    #scene{max-height:48svh;margin:0 auto}
+    .real{max-width:none;aspect-ratio:16/10;max-height:30svh;margin:0}
+    .real img{object-position:50% 38%}
+    #who .split>div:first-child{order:2}
+    #landing{display:none}
+    .photo{align-items:flex-end;padding-bottom:72px}
+    .photo .shade,.photo.right .shade{background:linear-gradient(0deg,rgba(11,9,7,.94) 0%,rgba(11,9,7,.62) 34%,rgba(11,9,7,.05) 62%)}
+    .photo.right .inner{align-items:flex-start}
+    .photo.right .inner>*,#dunes .inner>*{margin-left:0}
+    .cap,.photo.right .cap{left:32px;right:auto;bottom:26px}
+    #hero .inner{align-self:flex-end;margin-bottom:120px}
+    #hero .bg img{object-position:50% 50%;transform-origin:50% 50%}
+    #hero .shade{background:linear-gradient(0deg,rgba(11,9,7,.92) 0%,rgba(11,9,7,.5) 36%,rgba(11,9,7,0) 62%)}
+    #dunes .bg img{object-position:20% 50%}
+    #wine .bg img{object-position:30% 50%}
+    #cape .bg img{object-position:36% 50%}
+    #map .stop text{font-size:21px}
+    #map .stop .n{font-size:13px}
+    #map .country{font-size:14px}
+    #scene .lab tspan{font-size:16px}
+    #scene .lab tspan.v{font-size:25px}
+  }
+  @media (max-width:640px){
+    .bar{padding:15px 16px;font-size:10.5px}
+    #fall{right:8px;height:40vh}
+    #fall .me{width:14px;height:20px;margin:-15px 0 0 -7px}
+    .slide{padding:84px 16px 64px}
+    .photo{padding-bottom:64px}
+    .line{margin-top:16px;max-width:330px}
+    .eyebrow{margin-bottom:16px;font-size:10px}
+    .cap,.photo.right .cap{left:16px;right:auto;bottom:22px;font-size:9.5px}
+    #hero .inner{padding:0 16px;margin-bottom:104px}
+    .tag{font-size:11px;padding:7px 12px;margin-bottom:20px}
+    .scrollcue{bottom:18px;font-size:9.5px}
+    .scrollcue:after{height:30px}
+    .stats{gap:10px;margin-top:26px}
+    .stat{padding-top:12px}
+    .stat>span{font-size:9px;letter-spacing:.1em;margin-top:7px}
+    .pills{margin-top:22px;gap:6px}
+    .pills span{font-size:11.5px;padding:6px 11px}
+    .sign{margin-top:26px;font-size:13.5px}
+    .sign a.btn{padding:11px 18px;font-size:13px}
+    #close{padding-bottom:110px}
+    .note{left:16px;right:24px;bottom:18px;font-size:10px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1;transform:none;filter:none}#wind{display:none}}
+
+  /* print + static PDF mode: nothing hidden, one slide per page */
+  @media print{.r{opacity:1!important;transform:none!important;filter:none!important}}
+  @page{size:1280px 720px;margin:0}
+  html.pdf body:after,html.pdf #wind,html.pdf #fall,html.pdf .scrollcue,html.pdf .cover{display:none!important}
+  html.pdf .bar{position:absolute;mix-blend-mode:normal}
+  html.pdf .bar .alt{display:none}
+  html.pdf .slide{min-height:0;height:720px;width:1280px;padding:90px 56px;page-break-after:always;break-after:page}
+  html.pdf #hero .inner{padding:0 56px}
+  html.pdf .r{opacity:1;transform:none;filter:none;transition:none}
+  html.pdf #lander{transform:translate(210px,418px);transition:none}
+  html.pdf .real img{transform:none}
+  html.pdf #map,html.pdf #scene{max-height:540px}
+  html.pdf .real{max-height:500px}
+  html.pdf *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html.pdf .it{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:#f0c79a}
+  html.pdf #close .it{color:var(--accent-green)}
+  html.pdf .photo .eyebrow,html.pdf .photo h2,html.pdf .photo .line{text-shadow:none}
+</style>
+</head>
+<body>
+<canvas id="wind" aria-hidden="true"></canvas>
+<div class="bar"><span><b>Callie Rounds</b></span><span class="alt"><i>Alt</i><span id="altv">10,000</span> ft</span></div>
+<div id="fall" aria-hidden="true"><div class="me"><svg viewBox="-11 -22 22 30"><path class="canopy" d="M-9 -12 Q0 -22 9 -12 M-9 -12 L0 0 M9 -12 L0 0"/><line class="streak" x1="0" y1="-5" x2="0" y2="-18"/><circle class="dot" r="3.2"/></svg></div></div>
+
+<!-- 01 photo -->
+<section class="slide photo" id="hero">
+  <div class="frame">
+    <div class="bg"><picture>
+      <source media="(max-width:900px)" srcset="assets/hero-dunes-portrait.jpg">
+      <img src="assets/hero-dunes.jpg" alt="Concept render: Callie standing on the skid of a helicopter above the red dunes of the Namib desert at golden hour" fetchpriority="high">
+    </picture></div>
+    <div class="shade"></div>
+  </div>
+  <div class="inner">
+    <div class="tag fx"><i></i>A helicopter skydive journey across Africa</div>
+    <h1><span class="splitc">Never been</span><br><span class="splitc it">jumped.</span></h1>
+  </div>
+  <div class="scrollcue">Scroll to jump</div>
+</section>
+
+<!-- 02 black -->
+<section class="slide" id="tagline">
+  <div class="inner">
+    <h2><span class="splitw">I'm skydiving out of helicopters across Africa,</span><br><span class="splitw it">over places that have never been jumped.</span></h2>
+  </div>
+</section>
+
+<!-- 03 photo -->
+<section class="slide photo right" id="dunes">
+  <div class="bg"><img src="assets/dunes-freefall.jpg" alt="Concept render: Callie in freefall above the red dunes and white clay pan of Sossusvlei, Namibia" loading="lazy"></div>
+  <div class="shade"></div>
+  <div class="cover rise"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="fill" d="M0 0H100V80C90 72 80 96 64 86C50 77 42 99 26 90C15 84 7 93 0 88Z"/><path class="edge" d="M100 80C90 72 80 96 64 86C50 77 42 99 26 90C15 84 7 93 0 88"/></svg></div>
+  <div class="inner">
+    <div class="eyebrow r">01 · Namibia</div>
+    <h2 class="r d1">The Namib<br><span class="it">dune sea.</span></h2>
+    <p class="line r d2">Freefall above the red dunes of Sossusvlei, in one of the oldest deserts on earth.</p>
+  </div>
+  <div class="cap">Concept render</div>
+</section>
+
+<!-- 04 black -->
+<section class="slide" id="route">
+  <div class="inner split">
+    <div>
+      <div class="eyebrow r">The planned route</div>
+      <h2 class="r d1">One journey,<br><span class="it">four skies.</span></h2>
+      <p class="line r d2">From the Namib desert, down the Atlantic coast and into Cape Town, filmed over three months.</p>
+      <div class="stops r d3">
+        <div data-s="0"><b>01</b>Namib dune sea<span>Sossusvlei</span></div>
+        <div data-s="1"><b>02</b>Skeleton Coast<span>Sandwich Harbour</span></div>
+        <div data-s="2"><b>03</b>Cape Winelands<span>Stellenbosch, Franschhoek</span></div>
+        <div data-s="3"><b>04</b>Cape Town<span>Atlantic seaboard</span></div>
+      </div>
+    </div>
+    <svg id="map" viewBox="40 190 600 670" role="img" aria-label="Map of southern Africa with the planned route from the Namib desert down the Atlantic coast to Cape Town">
+      <defs>
+        <linearGradient id="landg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(232,146,74,.42)"/><stop offset="1" stop-color="rgba(232,146,74,.10)"/></linearGradient>
+        <linearGradient id="rtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8924a"/><stop offset="1" stop-color="#f3dfc1"/></linearGradient>
+        <linearGradient id="fadeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".16" stop-color="#fff"/></linearGradient>
+        <linearGradient id="fadeh" x1="0" y1="0" x2="1" y2="0"><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+        <mask id="fade" maskUnits="userSpaceOnUse" x="40" y="190" width="600" height="670"><rect x="40" y="190" width="600" height="670" fill="url(#fadeg)"/><rect x="40" y="190" width="600" height="670" fill="url(#fadeh)" style="mix-blend-mode:multiply"/></mask>
+      </defs>
+      <g mask="url(#fade)">
+        <path class="land" d="M110.0 0.0 C110.0 5.6 109.7 22.5 110.0 33.8 C110.3 45.0 110.3 58.9 112.0 67.5 C113.7 76.1 115.7 78.7 120.0 85.5 C124.3 92.2 131.3 100.5 138.0 108.0 C144.7 115.5 153.7 122.2 160.0 130.5 C166.3 138.7 172.0 146.2 176.0 157.5 C180.0 168.8 180.3 184.7 184.0 198.0 C187.7 211.3 193.3 226.6 198.0 237.1 C202.7 247.7 208.1 254.2 212.0 261.0 C215.9 267.8 220.2 273.2 221.2 278.1 C222.2 283.0 218.3 285.1 218.0 290.2 C217.7 295.4 219.2 301.3 219.2 309.2 C219.2 317.0 217.2 328.3 218.0 337.5 C218.8 346.7 221.3 354.0 224.0 364.5 C226.7 375.0 231.7 389.2 234.0 400.5 C236.3 411.7 236.0 422.6 238.0 432.0 C240.0 441.4 243.7 447.7 246.0 456.7 C248.3 465.7 248.0 475.9 252.0 486.0 C256.0 496.1 262.3 507.8 270.0 517.5 C277.7 527.2 290.5 535.1 298.0 544.5 C305.5 553.9 310.8 564.8 314.8 573.8 C318.8 582.8 319.3 590.6 322.0 598.5 C324.7 606.4 327.1 611.2 330.8 621.0 C334.5 630.8 337.8 645.8 344.0 657.0 C350.2 668.3 363.3 681.0 368.0 688.5 C372.7 696.0 371.7 696.0 372.0 702.0 C372.3 708.0 372.3 719.6 370.0 724.5 C367.7 729.4 360.3 727.9 358.0 731.2 C355.7 734.6 354.0 739.9 356.0 744.7 C358.0 749.6 366.3 754.1 370.0 760.5 C373.7 766.9 377.3 777.7 378.0 783.0 C378.7 788.2 373.9 788.6 374.0 792.0 C374.1 795.4 377.7 803.3 378.8 803.3 C379.9 803.3 378.6 793.9 380.8 792.0 C383.0 790.1 389.9 789.9 392.0 792.0 C394.1 794.1 390.2 802.2 393.2 804.6 C396.2 807.0 404.9 803.6 410.0 806.4 C415.1 809.2 419.0 818.2 424.0 821.2 C429.0 824.3 433.3 827.1 440.0 824.8 C446.7 822.6 454.7 811.0 464.0 807.8 C473.3 804.5 485.7 807.5 496.0 805.5 C506.3 803.5 515.0 798.0 526.0 795.6 C537.0 793.2 552.3 792.4 562.0 791.1 C571.7 789.7 576.3 787.3 584.0 787.5 C591.7 787.7 599.7 790.5 608.0 792.0 C616.3 793.5 626.7 797.3 634.0 796.5 C641.3 795.8 646.3 788.8 652.0 787.5 C657.7 786.2 661.3 790.7 668.0 788.9 C674.7 787.0 683.3 780.3 692.0 776.7 C700.7 773.1 709.3 772.8 720.0 767.2 C730.7 761.7 744.0 752.8 756.0 743.4 C768.0 734.0 781.0 721.4 792.0 711.0 C803.0 700.6 812.0 692.1 822.0 680.8 C832.0 669.6 842.1 656.7 852.0 643.5 C861.9 630.3 872.5 613.7 881.2 601.7 C889.9 589.7 896.9 579.5 904.0 571.5 C911.1 563.5 917.7 562.5 924.0 553.5 C930.3 544.5 936.7 532.1 942.0 517.5 C947.3 502.9 955.7 481.0 956.0 465.8 C956.3 450.5 943.3 437.8 944.0 426.1 C944.7 414.5 950.7 404.8 960.0 396.0 C969.3 387.2 984.0 383.3 1000.0 373.5 C1016.0 363.8 1046.0 354.8 1056.0 337.5 C1066.0 320.2 1062.7 296.2 1060.0 270.0 C1057.3 243.8 1039.3 210.0 1040.0 180.0 C1040.7 150.0 1050.7 114.0 1064.0 90.0 C1077.3 66.0 1104.0 51.0 1120.0 36.0 C1136.0 21.0 1153.3 6.0 1160.0 0.0 Z"/>
+        <path class="border" d="M298.0 544.5 L336.0 549.9 L368.0 558.0 L400.0 561.1 L440.0 535.5 L440.0 372.1 L440.0 247.5 L480.0 247.5 L480.0 81.9"/>
+        <text class="country" x="300" y="455">NAMIBIA</text>
+        <text class="country" x="430" y="660">SOUTH AFRICA</text>
+        <text class="sea" x="70" y="600">Atlantic Ocean</text>
+      </g>
+      <path class="ghost" d="M264 370 Q236 338 219 309 C130 400 190 640 316 706 C366 730 398 748 405 776 Q398 796 377 784"/>
+      <path id="rt" d="M264 370 Q236 338 219 309 C130 400 190 640 316 706 C366 730 398 748 405 776 Q398 796 377 784"/>
+      <g class="stop" data-s="0"><circle cx="264" cy="370" r="6"/><text class="n" x="280" y="361">01</text><text x="280" y="380">Namib dune sea</text></g>
+      <g class="stop" data-s="1"><circle cx="219" cy="309" r="6"/><text class="n" x="203" y="292" text-anchor="end">02</text><text x="203" y="311" text-anchor="end">Skeleton Coast</text></g>
+      <g class="stop" data-s="2"><circle cx="405" cy="776" r="6"/><text class="n" x="421" y="757">03</text><text x="421" y="776">Cape Winelands</text></g>
+      <g class="stop" data-s="3"><circle cx="377" cy="784" r="6"/><text class="n" x="361" y="783" text-anchor="end">04</text><text x="361" y="802" text-anchor="end">Cape Town</text></g>
+      <circle id="tip" r="4.5" cx="377" cy="784"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 05 photo -->
+<section class="slide photo" id="coast">
+  <div class="bg"><picture>
+    <source media="(max-width:900px)" srcset="assets/coast-door-portrait.jpg">
+    <img src="assets/coast-door.jpg" alt="Concept render: Callie sitting in the open door of a helicopter above the Namibian coast, where sand dunes meet the Atlantic Ocean" loading="lazy">
+  </picture></div>
+  <div class="shade"></div>
+  <div class="cover wash"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="fill" d="M100 0V100H16C25 90 8 78 17 64C26 50 7 38 16 24C22 14 11 7 17 0Z"/><path class="edge" d="M16 100C25 90 8 78 17 64C26 50 7 38 16 24C22 14 11 7 17 0"/></svg></div>
+  <div class="inner">
+    <div class="eyebrow r">02 · Namibia</div>
+    <h2 class="r d1">Where the desert<br><span class="it">meets the Atlantic.</span></h2>
+    <p class="line r d2">Along the Skeleton Coast and Sandwich Harbour, the dunes run straight into the ocean.</p>
+  </div>
+  <div class="cap">Concept render</div>
+</section>
+
+<!-- 06 black -->
+<section class="slide" id="heli">
+  <div class="inner split">
+    <div>
+      <div class="eyebrow r">How it works</div>
+      <h2 class="r d1">Every exit is<br><span class="it">from a helicopter.</span></h2>
+      <p class="line r d2">A helicopter doesn't need a runway or a drop zone, so it can take me above places that skydivers have never been able to reach.</p>
+    </div>
+    <svg id="scene" viewBox="0 0 640 520" role="img" aria-label="Diagram of a helicopter skydive: exit at 10,000 feet, freefall, parachute opens, landing">
+      <defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(232,146,74,.22)"/><stop offset="1" stop-color="rgba(232,146,74,0)"/></linearGradient></defs>
+      <path class="groundfill" d="M0 474C110 444 210 484 330 466C450 448 530 486 640 460V520H0Z"/>
+      <path class="ground" d="M0 474C110 444 210 484 330 466C450 448 530 486 640 460"/>
+      <clipPath id="tc"><rect id="tcr" x="0" y="0" width="640" height="520"/></clipPath>
+      <path id="trail" clip-path="url(#tc)" d="M240 142C244 214 262 290 280 334C304 388 340 432 376 460"/>
+      <g id="chopper" transform="translate(70 30) scale(1.45)">
+        <rect class="rotor" x="22" y="3" width="186" height="2.6" rx="1.3"/>
+        <rect class="hl" x="112.5" y="5" width="4" height="10"/>
+        <path class="hl" d="M60 40C60 22 80 14 105 14L125 14C150 14 168 28 170 44C170 54 160 60 148 60L85 60C70 60 60 52 60 40Z"/>
+        <path class="hl" d="M64 32L6 25L6 31L66 46Z"/>
+        <path class="hl" d="M3 10L13 10L11 34L1 34Z"/>
+        <circle cx="7" cy="20" r="10" fill="none" stroke="#f3dfc1" stroke-width="1" opacity=".5"/>
+        <path d="M128 20C146 22 158 30 162 43L132 43Z" fill="#0b0907" opacity=".55"/>
+        <path d="M92 60L89 72M142 60L145 72" stroke="#f3dfc1" stroke-width="2.4" fill="none"/>
+        <path d="M78 72L156 72" stroke="#f3dfc1" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </g>
+      <g id="jumper" transform="translate(376 460)">
+        <g transform="scale(1.35)"><g id="can"><path class="ln" d="M-24 -40L0 -4M24 -40L0 -4M-8 -46L0 -4M8 -46L0 -4"/><path class="can" d="M-26 -39Q0 -62 26 -39Q0 -48 -26 -39Z"/></g>
+        <circle class="body" r="4.6"/></g>
+      </g>
+      <g class="lab" id="l1"><line class="tick" x1="252" y1="166" x2="276" y2="166"/><text x="286" y="160"><tspan x="286" dy="0">EXIT</tspan><tspan class="v" x="286" dy="1.25em">10,000 ft</tspan></text></g>
+      <g class="lab" id="l2"><line class="tick" x1="264" y1="256" x2="288" y2="256"/><text x="298" y="250"><tspan x="298" dy="0">FREEFALL</tspan><tspan class="v" x="298" dy="1.25em">About 30 seconds</tspan></text></g>
+      <g class="lab" id="l3"><line class="tick" x1="294" y1="340" x2="318" y2="340"/><text x="328" y="334"><tspan x="328" dy="0">PARACHUTE</tspan><tspan class="v" x="328" dy="1.25em">Opens at 3,500 ft</tspan></text></g>
+      <g class="lab" id="l4"><text x="306" y="418" text-anchor="end"><tspan x="306" dy="0">LANDING</tspan><tspan class="v" x="306" dy="1.25em">Right in the landscape</tspan></text></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 07 photo -->
+<section class="slide photo right" id="wine">
+  <div class="bg"><img src="assets/winelands-canopy.jpg" alt="Concept render: Callie flying her parachute over vineyard rows and a Cape Dutch farmhouse in the Franschhoek valley" loading="lazy"></div>
+  <div class="shade"></div>
+  <div class="cover rows"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="inner">
+    <div class="eyebrow r">03 · South Africa</div>
+    <h2 class="r d1">Over the<br><span class="it">winelands.</span></h2>
+    <p class="line r d2">Flying my parachute over the vineyards of Stellenbosch and Franschhoek, with the mountains right behind them.</p>
+  </div>
+  <div class="cap">Concept render</div>
+</section>
+
+<!-- 08 black -->
+<section class="slide" id="who">
+  <div class="inner split">
+    <div>
+      <div class="eyebrow r">Who's jumping</div>
+      <h2 class="r d1">Hi, I'm<br><span class="it">Callie Rounds.</span></h2>
+      <p class="line r d2">I'm a licensed skydiver, and I'll be filming every jump of this journey to share with my audience.</p>
+      <div class="stats r d3">
+        <div class="stat"><b><span data-count="515" data-suffix="K+">515K+</span></b><span>Instagram followers</span></div>
+        <div class="stat"><b><span data-count="700" data-prefix="~">~700</span></b><span>Skydives</span></div>
+        <div class="stat"><b><span data-count="33">33</span></b><span>Countries filmed in</span></div>
+      </div>
+    </div>
+    <figure class="real r d2"><img src="assets/real-jump.jpg" alt="Real photo of Callie in freefall beside a skydiving plane" loading="lazy"><span>A real photo from one of my jumps</span></figure>
+  </div>
+</section>
+
+<!-- 09 photo -->
+<section class="slide photo right" id="cape">
+  <div class="bg"><img src="assets/capetown-exit.jpg" alt="Concept render: Callie falling away from a helicopter above Cape Town, with Table Mountain and Lion's Head below" loading="lazy"></div>
+  <div class="shade"></div>
+  <div class="cover door"><i></i><i></i></div>
+  <div class="inner">
+    <div class="eyebrow r">04 · South Africa</div>
+    <h2 class="r d1">Ending over<br><span class="it">Cape Town.</span></h2>
+    <p class="line r d2">The last exit is above the Atlantic seaboard, with Table Mountain right in front of me.</p>
+  </div>
+  <div class="cap">Concept render</div>
+</section>
+
+<!-- 10 light -->
+<section class="slide" id="close">
+  <div id="landing" aria-hidden="true"><svg viewBox="0 0 420 520" preserveAspectRatio="xMidYMid meet">
+    <path class="pth" d="M40 60C90 180 150 330 210 418"/>
+    <path class="gl" d="M120 424H330"/>
+    <g id="lander"><g transform="scale(1.7)"><path class="ln" d="M-24 -40L0 -4M24 -40L0 -4M-8 -46L0 -4M8 -46L0 -4"/><path class="can" d="M-26 -39Q0 -62 26 -39Q0 -48 -26 -39Z"/><circle class="bd" r="4.6"/></g></g>
+  </svg></div>
+  <div class="inner">
+    <div class="eyebrow r">December 2026 to February 2027</div>
+    <h2 class="r d1">Partner on<br><span class="it">the journey.</span></h2>
+    <p class="line r d2">I'm opening this journey up to a small number of partners. If you'd like to be part of it, I'd love to hear from you.</p>
+    <div class="pills r d3"><span>Namib dune sea</span><span>Skeleton Coast</span><span>Cape Winelands</span><span>Cape Town</span></div>
+    <p class="sign r d4"><a class="btn" href="mailto:callierounds@gmail.com?subject=Africa%20skydive%20journey">Get in touch</a><span>Callie · <a href="https://www.instagram.com/callie.rounds/" target="_blank" rel="noopener">@callie.rounds</a></span></p>
+  </div>
+  <div class="note">Locations are planned and depend on permits and weather. Images marked as concept renders show how each jump is planned to look.</div>
+</section>
+
+<script>
+(function(){
+  var pdf=document.documentElement.classList.contains('pdf');
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+
+  /* ---------- count-up (prefix and suffix each live in one place only) ---------- */
+  function count(el){
+    if(el.dataset.done||pdf||reduced)return;el.dataset.done=1;
+    var to=parseFloat(el.dataset.count),pre=el.dataset.prefix||'',suf=el.dataset.suffix||'',t0=performance.now(),dur=1800;
+    (function step(t){var p=Math.max(0,Math.min(1,(t-t0)/dur)),e=1-Math.pow(1-p,4);el.textContent=pre+Math.round(to*e)+suf;if(p<1)requestAnimationFrame(step)})(t0);
+    setTimeout(function(){el.textContent=pre+to+suf},dur+300);
+  }
+
+  /* ---------- reveal: IntersectionObserver plus a sweep() so jumped-to slides are never blank ---------- */
+  var slides=$$('.slide');
+  function show(s){if(s.classList.contains('in'))return;s.classList.add('in');$$('[data-count]',s).forEach(count)}
+  if(pdf||!('IntersectionObserver' in window)){slides.forEach(show)}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{threshold:.28});
+    slides.forEach(function(s){io.observe(s)});
+  }
+  function sweep(){var vh=innerHeight;slides.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<vh*.72&&r.bottom>vh*.28)show(s)})}
+  addEventListener('scroll',sweep,{passive:true});addEventListener('resize',sweep);addEventListener('hashchange',function(){setTimeout(sweep,80)});
+  setTimeout(sweep,60);
+  if(pdf){$$('[data-s]').forEach(function(e){e.classList.add('on')});return}
+
+  /* ---------- the fall: the whole deck is one jump, from 10,000 ft at the top to the landing at the end ---------- */
+  var altv=$('#altv'),fall=$('#fall'),me=$('#fall .me'),closeS=$('#close'),EXIT=10000,OPEN=3500,lastAlt=-1;
+  function onScroll(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight,p=max>0?Math.max(0,Math.min(1,(window.scrollY||h.scrollTop)/max)):0;
+    var alt=Math.round(EXIT*(1-p)/10)*10;
+    if(alt!==lastAlt){lastAlt=alt;altv.textContent=alt.toLocaleString('en-US')}
+    me.style.transform='translate3d(0,'+(p*fall.offsetHeight)+'px,0)';
+    fall.classList.toggle('open',alt<=OPEN);
+    fall.classList.toggle('light',closeS.getBoundingClientRect().top<innerHeight*.5);
+  }
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+  /* ---------- wind: streaks rush upward, faster the faster you fall (scroll) ---------- */
+  (function(){
+    if(reduced)return;
+    var cv=$('#wind'),cx=cv.getContext('2d'),W,H,DPR,P=[],N=innerWidth<=640?38:90,vel=0,lastY=scrollY;
+    function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(DPR,0,0,DPR,0,0)}
+    size();addEventListener('resize',size);
+    for(var i=0;i<N;i++)P.push({x:Math.random(),y:Math.random(),z:.25+Math.random()*.75});
+    addEventListener('scroll',function(){vel+=Math.abs(scrollY-lastY);lastY=scrollY},{passive:true});
+    (function frame(){
+      vel*=.9;
+      var sp=.5+Math.min(vel*.16,46),light=closeS.getBoundingClientRect().top<innerHeight*.6;
+      cx.clearRect(0,0,W,H);
+      if(!light){
+        cx.lineCap='round';
+        for(var i=0;i<P.length;i++){var p=P[i];
+          p.y-=sp*p.z/H;if(p.y<-.1){p.y=1.1;p.x=Math.random()}
+          var len=6+sp*p.z*2.6,a=(.10+Math.min(vel*.0022,.4))*p.z;
+          cx.strokeStyle='rgba(243,223,193,'+a+')';cx.lineWidth=p.z*1.3;
+          cx.beginPath();cx.moveTo(p.x*W,p.y*H);cx.lineTo(p.x*W,p.y*H+len);cx.stroke();
+        }
+      }
+      requestAnimationFrame(frame);
+    })();
+  })();
+
+  /* ---------- route map helpers ---------- */
+  var rt=$('#rt'),tip=$('#tip'),RL=rt.getTotalLength(),stopAt=[0,.085,.93,1];
+  function drawRoute(p){
+    var d=RL*p;rt.style.strokeDasharray=RL;rt.style.strokeDashoffset=RL-d;
+    var pt=rt.getPointAtLength(d);tip.setAttribute('cx',pt.x);tip.setAttribute('cy',pt.y);
+    stopAt.forEach(function(t,i){var on=p>=t-.004;$$('[data-s="'+i+'"]').forEach(function(e){e.classList.toggle('on',on)})});
+  }
+
+  /* ---------- helicopter scene helpers ---------- */
+  var trail=$('#trail'),TL=trail.getTotalLength(),tcr=$('#tcr'),jumper=$('#jumper'),can=$('#can'),chopper=$('#chopper'),labs=['#l1','#l2','#l3','#l4'].map(function(s){return $(s)});
+  function drawJump(t){
+    /* t 0..1 : 0-.25 helicopter flies in, .25-.62 freefall, .62-1 under canopy */
+    var hx=Math.min(1,t/.25);hx=1-Math.pow(1-hx,3);
+    chopper.setAttribute('transform','translate('+(70-460*(1-hx))+' 30) scale(1.45)');
+    var f=t<.25?0:(t<.62?(t-.25)/.37*.47:.47+(t-.62)/.38*.53),d=TL*Math.max(0,Math.min(1,f));
+    var pt=trail.getPointAtLength(d);
+    jumper.setAttribute('transform','translate('+pt.x+' '+pt.y+')');jumper.style.opacity=t<.24?0:1;
+    tcr.setAttribute('height',t<.24?0:pt.y);
+    var c=Math.max(0,Math.min(1,(t-.6)/.08));can.setAttribute('transform','scale('+c+')');can.style.opacity=c;
+    [.22,.4,.62,.94].forEach(function(th,i){labs[i].style.opacity=Math.max(0,Math.min(1,(t-th)/.06))});
+  }
+
+  /* ---------- split text ---------- */
+  $$('.splitc').forEach(function(el){var g=el.classList.contains('it')?' it':'';el.classList.remove('it');
+    el.innerHTML=el.textContent.split(' ').map(function(w){return '<span class="wx">'+w.split('').map(function(c){return '<span class="ch'+g+'">'+c+'</span>'}).join('')+'</span>'}).join(' ')});
+  $$('.splitw').forEach(function(el){var g=el.classList.contains('it')?' it':'';el.classList.remove('it');
+    el.innerHTML=el.textContent.split(' ').map(function(w){return '<span class="wd'+g+'">'+w+'</span>'}).join('')});
+
+  /* ---------- GSAP scenes (page still works if these files fail to load) ---------- */
+  function boot(){
+    if(typeof gsap==='undefined'||typeof ScrollTrigger==='undefined'||reduced){
+      /* fallback: draw the route and the jump once when their slides appear */
+      var once=function(id,fn){var s=$(id),done=false;function chk(){if(done||!s.classList.contains('in'))return;done=true;var t0=performance.now();(function st(t){var p=Math.min(1,(t-t0)/2600);fn(reduced?1:p);if(p<1)requestAnimationFrame(st)})(t0)}
+        addEventListener('scroll',chk,{passive:true});setInterval(chk,400)};
+      drawRoute(0);drawJump(0);once('#route',drawRoute);once('#heli',drawJump);return;
+    }
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ignoreMobileResize:true});
+    document.documentElement.classList.add('gs');
+    var phone=matchMedia('(max-width: 640px)').matches;
+
+    /* 01 hero: letters drop in, then on scroll the photo pushes forward and the title falls away */
+    gsap.fromTo('#hero h1 .ch',{y:-90,opacity:0,rotate:-8},{y:0,opacity:1,rotate:0,stagger:{each:.035,from:'start'},duration:1.1,ease:'power3.out',delay:.25,overwrite:false});
+    gsap.fromTo('#hero .tag',{opacity:0,y:24},{opacity:1,y:0,duration:1,delay:.1});
+    gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=90%',scrub:.8,pin:true,anticipatePin:1}})
+      .to('#hero .bg img',{scale:1.5,yPercent:5,ease:'none',duration:1},0)
+      .fromTo('#hero .tag',{opacity:1,y:0},{opacity:0,y:-30,duration:.2,immediateRender:false},0)
+      .to('#hero .scrollcue',{opacity:0,duration:.1},0)
+      .fromTo('#hero h1 .ch',{y:0,rotate:0,opacity:1},{y:function(){return innerHeight*.9},rotate:function(){return gsap.utils.random(-70,70)},opacity:0,stagger:{each:.02,from:'random'},ease:'power2.in',duration:.5,immediateRender:false},.08)
+      .to('#hero .frame',{opacity:.3,duration:.25},.75);
+
+    /* 02 tagline: words fall into place and hold */
+    gsap.from('#tagline .wd',{y:function(){return -innerHeight*.55},opacity:0,rotate:function(){return gsap.utils.random(-14,14)},stagger:.06,ease:'power3.out',
+      scrollTrigger:{trigger:'#tagline',start:'top 96%',end:'top 6%',scrub:.8}});
+    ScrollTrigger.create({trigger:'#tagline',start:'top top',end:'+=45%',pin:true,anticipatePin:1});
+
+    /* 03 dunes rise, 05 the ocean washes in, 07 vineyard rows open, 09 the helicopter door slides open */
+    var enter=function(id){return {trigger:id,start:'top 82%',end:'top 22%',scrub:.6}};
+    gsap.to('#dunes .cover',{yPercent:-100,ease:'none',scrollTrigger:enter('#dunes')});
+    gsap.to('#coast .cover',{xPercent:100,ease:'none',scrollTrigger:enter('#coast')});
+    gsap.to('#wine .cover i',{scaleX:0,ease:'power1.inOut',stagger:.06,scrollTrigger:enter('#wine')});
+    gsap.timeline({scrollTrigger:enter('#cape')}).to('#cape .cover i:first-child',{xPercent:-102,ease:'power1.inOut'},0).to('#cape .cover i:last-child',{xPercent:102,ease:'power1.inOut'},0);
+    $$('.photo:not(#hero) .bg img').forEach(function(img){
+      gsap.fromTo(img,{scale:1.16,yPercent:-3},{scale:1.04,yPercent:3,ease:'none',scrollTrigger:{trigger:img.closest('.slide'),start:'top bottom',end:'bottom top',scrub:true}});
+    });
+
+    /* 04 the route draws itself across the map */
+    var rp={p:0};drawRoute(0);
+    gsap.to(rp,{p:1,ease:'none',onUpdate:function(){drawRoute(rp.p)},scrollTrigger:{trigger:'#route',start:'top top',end:'+=150%',scrub:.6,pin:true,anticipatePin:1}});
+
+    /* 06 the helicopter flies in and the jump plays out */
+    var jp={t:0};drawJump(0);
+    gsap.to(jp,{t:1,ease:'none',onUpdate:function(){drawJump(jp.t)},scrollTrigger:{trigger:'#heli',start:'top top',end:'+=150%',scrub:.6,pin:true,anticipatePin:1}});
+
+    addEventListener('load',function(){ScrollTrigger.refresh();onScroll()});
+    ScrollTrigger.addEventListener('refresh',onScroll);
+  }
+  var n=0;['assets/vendor/gsap.min.js','assets/vendor/ScrollTrigger.min.js'].reduce(function(prev,src){
+    return prev.then(function(){return new Promise(function(res){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=res;document.head.appendChild(s)})});
+  },Promise.resolve()).then(boot);
+})();
+</script>
+</body>
+</html>
