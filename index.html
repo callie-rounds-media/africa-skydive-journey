@@ -539,7 +539,7 @@
   if(pdf){$$('[data-s]').forEach(function(e){e.classList.add('on')});return}
 
   /* ---------- the fall: the whole deck is one jump, from 10,000 ft at the top to the landing at the end ---------- */
-  var altv=$('#altv'),fall=$('#fall'),me=$('#fall .me'),closeS=$('#close'),EXIT=10000,OPEN=3500,lastAlt=-1,barEl=$('.bar'),topText=$$('.eyebrow,h1,h2,.line,.stats,.stops,.tag,.pills,.sign,#map .stop,#scene .lab,#chopper');
+  var altv=$('#altv'),fall=$('#fall'),me=$('#fall .me'),closeS=$('#close'),EXIT=10000,OPEN=3500,lastAlt=-1,barEl=$('.bar'),topText=$$('.eyebrow,h1,h2,.line,.stats,.stops,.tag,.pills,.sign,.cap,#map,#scene .lab,#chopper');
   function onScroll(){
     var h=document.documentElement,max=h.scrollHeight-h.clientHeight,p=max>0?Math.max(0,Math.min(1,(window.scrollY||h.scrollTop)/max)):0;
     var alt=Math.round(EXIT*(1-p)/10)*10;
