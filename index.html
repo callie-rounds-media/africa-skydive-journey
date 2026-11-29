@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Never Been Jumped · A helicopter skydive journey across Africa</title>
-<meta name="description" content="A helicopter skydive journey across Africa, December 2026 to February 2027.">
+<meta name="description" content="A helicopter skydive journey across Africa, over places that have never been jumped.">
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Never Been Jumped">
+<meta property="og:description" content="A helicopter skydive journey across Africa, over places that have never been jumped.">
+<meta property="og:url" content="https://callie-rounds-media.github.io/africa-skydive-journey/">
+<meta property="og:image" content="https://callie-rounds-media.github.io/africa-skydive-journey/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0907">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,10 +77,9 @@
   .it{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:300;letter-spacing:-.03em;background:linear-gradient(180deg,#fff 0%,var(--sand) 38%,var(--dune) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
   .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--dune);margin-bottom:26px;font-weight:500}
   .line{font-size:clamp(15px,1.35vw,19px);color:rgba(255,255,255,.82);max-width:470px;margin-top:26px;line-height:1.55}
-  .photo .eyebrow{color:#fff;opacity:.92;text-shadow:0 1px 14px rgba(11,9,7,.6)}
-  .photo h2,.photo .line{text-shadow:0 2px 30px rgba(11,9,7,.45)}
+  .photo .eyebrow{color:#fff;opacity:.95}
+  .photo h1,.photo h2,.photo .line,.photo .eyebrow{text-shadow:0 1px 2px rgba(0,0,0,.18)}
   .cap{position:absolute;left:32px;bottom:28px;z-index:3;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-  .photo.right .cap{left:auto;right:56px}
 
   /* reveal */
   .r{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
@@ -82,10 +89,9 @@
   /* 01 hero */
   #hero{padding:0}
   #hero .frame{overflow:hidden}
-  #hero .bg img{object-position:100% 50%;transform:scale(1.12);transform-origin:0% 50%}
-  #hero .shade{background:linear-gradient(90deg,rgba(11,9,7,.72) 0%,rgba(11,9,7,.28) 42%,rgba(11,9,7,0) 62%),linear-gradient(0deg,rgba(11,9,7,.7),rgba(11,9,7,0) 38%)}
-  #hero .inner{padding:0 32px}
-  .tag{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 16px;margin-bottom:34px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(11,9,7,.28)}
+  #hero .bg img{object-position:0% 50%;transform:scale(1.12);transform-origin:0% 60%}
+  #hero .inner{padding:11vh 32px 0}
+  .tag{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;margin-bottom:22px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(11,9,7,.28)}
   .tag i{width:6px;height:6px;border-radius:50%;background:var(--dune);box-shadow:0 0 10px var(--dune)}
   .wx{display:inline-block;white-space:nowrap}
   .ch,.wd{display:inline-block;will-change:transform,opacity}
@@ -98,17 +104,29 @@
   #tagline{background:radial-gradient(70% 55% at 50% 108%,rgba(200,85,31,.38),rgba(11,9,7,0) 70%)}
   #tagline h2{font-size:clamp(34px,5.6vw,88px);max-width:1100px}
 
-  /* photo slides */
-  .photo .shade{background:linear-gradient(90deg,rgba(11,9,7,.82) 0%,rgba(11,9,7,.4) 40%,rgba(11,9,7,0) 64%),linear-gradient(0deg,rgba(11,9,7,.55),rgba(11,9,7,0) 30%)}
-  .photo.right .shade{background:linear-gradient(270deg,rgba(11,9,7,.88) 0%,rgba(11,9,7,.62) 34%,rgba(11,9,7,0) 62%),linear-gradient(0deg,rgba(11,9,7,.55),rgba(11,9,7,0) 30%)}
-  .photo.right .inner>*{margin-left:auto;max-width:520px}
-  .photo.right .inner{display:flex;flex-direction:column;align-items:flex-end}
-  .photo.right .inner>*{width:100%}
-  #dunes .bg img{object-position:30% 50%}
-  #dunes .inner>*{margin-left:auto}
+  /* photo slides: text lives in the calm part of each photo (the sky), so only a very light wash is needed */
+  .photo{align-items:stretch}
+  .photo .inner{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
+  .photo.tr .inner{align-items:flex-end;text-align:right}
+  .photo.bl .inner{justify-content:flex-end}
+  .photo h2{font-size:clamp(34px,4.3vw,70px)}
+  .photo h1{font-size:clamp(52px,6vw,104px)}
+  .photo h1 br,.photo h2 br{display:none}
+  .photo .it{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff}
+  .photo.c .inner{align-items:center;text-align:center}
+  .photo.tl .line{max-width:780px}
+  #cape h2{font-size:clamp(34px,3.4vw,54px)}
+  #cape{padding-bottom:40px}
+  #cape .line{max-width:470px}
+  .photo .line{margin-top:16px;color:#fff}
+  .photo .shade{background:linear-gradient(180deg,rgba(11,9,7,.26) 0%,rgba(11,9,7,0) 36%)}
+  .photo.bl .shade{background:linear-gradient(0deg,rgba(11,9,7,.5) 0%,rgba(11,9,7,0) 34%),linear-gradient(180deg,rgba(11,9,7,.2) 0%,rgba(11,9,7,0) 20%)}
+  .photo.bl{padding-bottom:64px}
+  .photo.bl .cap{left:auto;right:56px}
+  #dunes .bg img{object-position:30% 0%}
   #coast .bg img{object-position:50% 50%}
   #wine .bg img{object-position:40% 50%}
-  #cape .bg img{object-position:30% 50%}
+  #cape .bg img{object-position:50% 50%}
 
   /* covers: each location arrives its own way */
   .cover svg{position:absolute;width:100%;height:100%}
@@ -214,16 +232,18 @@
     .real img{object-position:50% 38%}
     #who .split>div:first-child{order:2}
     #landing{display:none}
-    .photo{align-items:flex-end;padding-bottom:72px}
-    .photo .shade,.photo.right .shade{background:linear-gradient(0deg,rgba(11,9,7,.94) 0%,rgba(11,9,7,.62) 34%,rgba(11,9,7,.05) 62%)}
-    .photo.right .inner{align-items:flex-start}
-    .photo.right .inner>*,#dunes .inner>*{margin-left:0}
-    .cap,.photo.right .cap{left:32px;right:auto;bottom:26px}
-    #hero .inner{align-self:flex-end;margin-bottom:120px}
+    .photo,.photo.bl{padding-bottom:72px}
+    .photo .inner,.photo.tr .inner,.photo.c .inner{justify-content:flex-end;align-items:flex-start;text-align:left}
+    .photo h1 br,.photo h2 br{display:inline}
+    .photo h2,#cape h2{font-size:clamp(38px,6.2vw,60px)}
+    #cape{padding-bottom:72px}
+    .photo .shade,.photo.bl .shade{background:linear-gradient(0deg,rgba(11,9,7,.84) 0%,rgba(11,9,7,.5) 30%,rgba(11,9,7,0) 56%)}
+    .cap,.photo.bl .cap{left:32px;right:auto;bottom:26px}
+    #hero .inner{justify-content:flex-start;align-items:flex-end;text-align:right;padding-top:92px}
     #hero .bg img{object-position:50% 50%;transform-origin:50% 50%}
-    #hero .shade{background:linear-gradient(0deg,rgba(11,9,7,.92) 0%,rgba(11,9,7,.5) 36%,rgba(11,9,7,0) 62%)}
+    #hero .shade{background:linear-gradient(180deg,rgba(11,9,7,.22) 0%,rgba(11,9,7,0) 34%)}
     #dunes .bg img{object-position:20% 50%}
-    #wine .bg img{object-position:30% 50%}
+    #wine .bg img{object-position:14% 50%}
     #cape .bg img{object-position:36% 50%}
     #map .stop text{font-size:21px}
     #map .stop .n{font-size:13px}
@@ -239,8 +259,8 @@
     .photo{padding-bottom:64px}
     .line{margin-top:16px;max-width:330px}
     .eyebrow{margin-bottom:16px;font-size:10px}
-    .cap,.photo.right .cap{left:16px;right:auto;bottom:22px;font-size:9.5px}
-    #hero .inner{padding:0 16px;margin-bottom:104px}
+    .cap,.photo.bl .cap{left:16px;right:auto;bottom:22px;font-size:9.5px}
+    #hero .inner{padding:78px 16px 0}
     .tag{font-size:11px;padding:7px 12px;margin-bottom:20px}
     .scrollcue{bottom:18px;font-size:9.5px}
     .scrollcue:after{height:30px}
@@ -263,7 +283,7 @@
   html.pdf .bar{position:absolute;mix-blend-mode:normal}
   html.pdf .bar .alt{display:none}
   html.pdf .slide{min-height:0;height:720px;width:1280px;padding:90px 56px;page-break-after:always;break-after:page}
-  html.pdf #hero .inner{padding:0 56px}
+  html.pdf #hero .inner{padding:96px 56px 0}
   html.pdf .r{opacity:1;transform:none;filter:none;transition:none}
   html.pdf #lander{transform:translate(210px,418px);transition:none}
   html.pdf .real img{transform:none}
@@ -272,6 +292,7 @@
   html.pdf *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html.pdf .it{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:#f0c79a}
   html.pdf #close .it{color:var(--accent-green)}
+  html.pdf .photo .it{color:#fff}
   html.pdf .photo .eyebrow,html.pdf .photo h2,html.pdf .photo .line{text-shadow:none}
 </style>
 </head>
@@ -281,7 +302,7 @@
 <div id="fall" aria-hidden="true"><div class="me"><svg viewBox="-11 -22 22 30"><path class="canopy" d="M-9 -12 Q0 -22 9 -12 M-9 -12 L0 0 M9 -12 L0 0"/><line class="streak" x1="0" y1="-5" x2="0" y2="-18"/><circle class="dot" r="3.2"/></svg></div></div>
 
 <!-- 01 photo -->
-<section class="slide photo" id="hero">
+<section class="slide photo c" id="hero">
   <div class="frame">
     <div class="bg"><picture>
       <source media="(max-width:900px)" srcset="assets/hero-dunes-portrait.jpg">
@@ -291,7 +312,7 @@
   </div>
   <div class="inner">
     <div class="tag fx"><i></i>A helicopter skydive journey across Africa</div>
-    <h1><span class="splitc">Never been</span><br><span class="splitc it">jumped.</span></h1>
+    <h1><span class="splitc">Never been</span> <br><span class="splitc it">jumped.</span></h1>
   </div>
   <div class="scrollcue">Scroll to jump</div>
 </section>
@@ -304,13 +325,13 @@
 </section>
 
 <!-- 03 photo -->
-<section class="slide photo right" id="dunes">
+<section class="slide photo tl" id="dunes">
   <div class="bg"><img src="assets/dunes-freefall.jpg" alt="Concept render: Callie in freefall above the red dunes and white clay pan of Sossusvlei, Namibia" loading="lazy"></div>
   <div class="shade"></div>
   <div class="cover rise"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="fill" d="M0 0H100V80C90 72 80 96 64 86C50 77 42 99 26 90C15 84 7 93 0 88Z"/><path class="edge" d="M100 80C90 72 80 96 64 86C50 77 42 99 26 90C15 84 7 93 0 88"/></svg></div>
   <div class="inner">
     <div class="eyebrow r">01 · Namibia</div>
-    <h2 class="r d1">The Namib<br><span class="it">dune sea.</span></h2>
+    <h2 class="r d1">The Namib <br><span class="it">dune sea.</span></h2>
     <p class="line r d2">Freefall above the red dunes of Sossusvlei, in one of the oldest deserts on earth.</p>
   </div>
   <div class="cap">Concept render</div>
@@ -321,22 +342,22 @@
   <div class="inner split">
     <div>
       <div class="eyebrow r">The planned route</div>
-      <h2 class="r d1">One journey,<br><span class="it">four skies.</span></h2>
+      <h2 class="r d1">Four jumps,<br><span class="it">from Namibia to Cape&nbsp;Town.</span></h2>
       <p class="line r d2">From the Namib desert, down the Atlantic coast and into Cape Town, filmed over three months.</p>
       <div class="stops r d3">
         <div data-s="0"><b>01</b>Namib dune sea<span>Sossusvlei</span></div>
-        <div data-s="1"><b>02</b>Skeleton Coast<span>Sandwich Harbour</span></div>
+        <div data-s="1"><b>02</b>Sandwich Harbour<span>Namib coast</span></div>
         <div data-s="2"><b>03</b>Cape Winelands<span>Stellenbosch, Franschhoek</span></div>
         <div data-s="3"><b>04</b>Cape Town<span>Atlantic seaboard</span></div>
       </div>
     </div>
-    <svg id="map" viewBox="40 190 600 670" role="img" aria-label="Map of southern Africa with the planned route from the Namib desert down the Atlantic coast to Cape Town">
+    <svg id="map" viewBox="0 190 640 670" role="img" aria-label="Map of southern Africa with the planned route from the Namib desert down the Atlantic coast to Cape Town">
       <defs>
         <linearGradient id="landg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(232,146,74,.42)"/><stop offset="1" stop-color="rgba(232,146,74,.10)"/></linearGradient>
         <linearGradient id="rtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8924a"/><stop offset="1" stop-color="#f3dfc1"/></linearGradient>
         <linearGradient id="fadeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".16" stop-color="#fff"/></linearGradient>
         <linearGradient id="fadeh" x1="0" y1="0" x2="1" y2="0"><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
-        <mask id="fade" maskUnits="userSpaceOnUse" x="40" y="190" width="600" height="670"><rect x="40" y="190" width="600" height="670" fill="url(#fadeg)"/><rect x="40" y="190" width="600" height="670" fill="url(#fadeh)" style="mix-blend-mode:multiply"/></mask>
+        <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="190" width="640" height="670"><rect x="0" y="190" width="640" height="670" fill="url(#fadeg)"/><rect x="0" y="190" width="640" height="670" fill="url(#fadeh)" style="mix-blend-mode:multiply"/></mask>
       </defs>
       <g mask="url(#fade)">
         <path class="land" d="M110.0 0.0 C110.0 5.6 109.7 22.5 110.0 33.8 C110.3 45.0 110.3 58.9 112.0 67.5 C113.7 76.1 115.7 78.7 120.0 85.5 C124.3 92.2 131.3 100.5 138.0 108.0 C144.7 115.5 153.7 122.2 160.0 130.5 C166.3 138.7 172.0 146.2 176.0 157.5 C180.0 168.8 180.3 184.7 184.0 198.0 C187.7 211.3 193.3 226.6 198.0 237.1 C202.7 247.7 208.1 254.2 212.0 261.0 C215.9 267.8 220.2 273.2 221.2 278.1 C222.2 283.0 218.3 285.1 218.0 290.2 C217.7 295.4 219.2 301.3 219.2 309.2 C219.2 317.0 217.2 328.3 218.0 337.5 C218.8 346.7 221.3 354.0 224.0 364.5 C226.7 375.0 231.7 389.2 234.0 400.5 C236.3 411.7 236.0 422.6 238.0 432.0 C240.0 441.4 243.7 447.7 246.0 456.7 C248.3 465.7 248.0 475.9 252.0 486.0 C256.0 496.1 262.3 507.8 270.0 517.5 C277.7 527.2 290.5 535.1 298.0 544.5 C305.5 553.9 310.8 564.8 314.8 573.8 C318.8 582.8 319.3 590.6 322.0 598.5 C324.7 606.4 327.1 611.2 330.8 621.0 C334.5 630.8 337.8 645.8 344.0 657.0 C350.2 668.3 363.3 681.0 368.0 688.5 C372.7 696.0 371.7 696.0 372.0 702.0 C372.3 708.0 372.3 719.6 370.0 724.5 C367.7 729.4 360.3 727.9 358.0 731.2 C355.7 734.6 354.0 739.9 356.0 744.7 C358.0 749.6 366.3 754.1 370.0 760.5 C373.7 766.9 377.3 777.7 378.0 783.0 C378.7 788.2 373.9 788.6 374.0 792.0 C374.1 795.4 377.7 803.3 378.8 803.3 C379.9 803.3 378.6 793.9 380.8 792.0 C383.0 790.1 389.9 789.9 392.0 792.0 C394.1 794.1 390.2 802.2 393.2 804.6 C396.2 807.0 404.9 803.6 410.0 806.4 C415.1 809.2 419.0 818.2 424.0 821.2 C429.0 824.3 433.3 827.1 440.0 824.8 C446.7 822.6 454.7 811.0 464.0 807.8 C473.3 804.5 485.7 807.5 496.0 805.5 C506.3 803.5 515.0 798.0 526.0 795.6 C537.0 793.2 552.3 792.4 562.0 791.1 C571.7 789.7 576.3 787.3 584.0 787.5 C591.7 787.7 599.7 790.5 608.0 792.0 C616.3 793.5 626.7 797.3 634.0 796.5 C641.3 795.8 646.3 788.8 652.0 787.5 C657.7 786.2 661.3 790.7 668.0 788.9 C674.7 787.0 683.3 780.3 692.0 776.7 C700.7 773.1 709.3 772.8 720.0 767.2 C730.7 761.7 744.0 752.8 756.0 743.4 C768.0 734.0 781.0 721.4 792.0 711.0 C803.0 700.6 812.0 692.1 822.0 680.8 C832.0 669.6 842.1 656.7 852.0 643.5 C861.9 630.3 872.5 613.7 881.2 601.7 C889.9 589.7 896.9 579.5 904.0 571.5 C911.1 563.5 917.7 562.5 924.0 553.5 C930.3 544.5 936.7 532.1 942.0 517.5 C947.3 502.9 955.7 481.0 956.0 465.8 C956.3 450.5 943.3 437.8 944.0 426.1 C944.7 414.5 950.7 404.8 960.0 396.0 C969.3 387.2 984.0 383.3 1000.0 373.5 C1016.0 363.8 1046.0 354.8 1056.0 337.5 C1066.0 320.2 1062.7 296.2 1060.0 270.0 C1057.3 243.8 1039.3 210.0 1040.0 180.0 C1040.7 150.0 1050.7 114.0 1064.0 90.0 C1077.3 66.0 1104.0 51.0 1120.0 36.0 C1136.0 21.0 1153.3 6.0 1160.0 0.0 Z"/>
@@ -345,10 +366,10 @@
         <text class="country" x="430" y="660">SOUTH AFRICA</text>
         <text class="sea" x="70" y="600">Atlantic Ocean</text>
       </g>
-      <path class="ghost" d="M264 370 Q236 338 219 309 C130 400 190 640 316 706 C366 730 398 748 405 776 Q398 796 377 784"/>
-      <path id="rt" d="M264 370 Q236 338 219 309 C130 400 190 640 316 706 C366 730 398 748 405 776 Q398 796 377 784"/>
-      <g class="stop" data-s="0"><circle cx="264" cy="370" r="6"/><text class="n" x="280" y="361">01</text><text x="280" y="380">Namib dune sea</text></g>
-      <g class="stop" data-s="1"><circle cx="219" cy="309" r="6"/><text class="n" x="203" y="292" text-anchor="end">02</text><text x="203" y="311" text-anchor="end">Skeleton Coast</text></g>
+      <path class="ghost" d="M252 370 Q232 340 219 309 C130 400 190 640 316 706 C366 730 398 748 405 776 Q398 796 377 784"/>
+      <path id="rt" d="M252 370 Q232 340 219 309 C130 400 190 640 316 706 C366 730 398 748 405 776 Q398 796 377 784"/>
+      <g class="stop" data-s="0"><circle cx="252" cy="370" r="6"/><text class="n" x="268" y="364">01</text><text x="268" y="383">Namib dune sea</text></g>
+      <g class="stop" data-s="1"><circle cx="219" cy="309" r="6"/><text class="n" x="203" y="292" text-anchor="end">02</text><text x="203" y="311" text-anchor="end">Sandwich Harbour</text></g>
       <g class="stop" data-s="2"><circle cx="405" cy="776" r="6"/><text class="n" x="421" y="757">03</text><text x="421" y="776">Cape Winelands</text></g>
       <g class="stop" data-s="3"><circle cx="377" cy="784" r="6"/><text class="n" x="361" y="783" text-anchor="end">04</text><text x="361" y="802" text-anchor="end">Cape Town</text></g>
       <circle id="tip" r="4.5" cx="377" cy="784"/>
@@ -357,7 +378,7 @@
 </section>
 
 <!-- 05 photo -->
-<section class="slide photo" id="coast">
+<section class="slide photo tl" id="coast">
   <div class="bg"><picture>
     <source media="(max-width:900px)" srcset="assets/coast-door-portrait.jpg">
     <img src="assets/coast-door.jpg" alt="Concept render: Callie sitting in the open door of a helicopter above the Namibian coast, where sand dunes meet the Atlantic Ocean" loading="lazy">
@@ -366,8 +387,8 @@
   <div class="cover wash"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="fill" d="M100 0V100H16C25 90 8 78 17 64C26 50 7 38 16 24C22 14 11 7 17 0Z"/><path class="edge" d="M16 100C25 90 8 78 17 64C26 50 7 38 16 24C22 14 11 7 17 0"/></svg></div>
   <div class="inner">
     <div class="eyebrow r">02 · Namibia</div>
-    <h2 class="r d1">Where the desert<br><span class="it">meets the Atlantic.</span></h2>
-    <p class="line r d2">Along the Skeleton Coast and Sandwich Harbour, the dunes run straight into the ocean.</p>
+    <h2 class="r d1">Where the desert <br><span class="it">meets the Atlantic.</span></h2>
+    <p class="line r d2">At Sandwich Harbour on the Namib coast, the dunes run straight into the ocean.</p>
   </div>
   <div class="cap">Concept render</div>
 </section>
@@ -402,7 +423,7 @@
         <circle class="body" r="4.6"/></g>
       </g>
       <g class="lab" id="l1"><line class="tick" x1="252" y1="166" x2="276" y2="166"/><text x="286" y="160"><tspan x="286" dy="0">EXIT</tspan><tspan class="v" x="286" dy="1.25em">10,000 ft</tspan></text></g>
-      <g class="lab" id="l2"><line class="tick" x1="264" y1="256" x2="288" y2="256"/><text x="298" y="250"><tspan x="298" dy="0">FREEFALL</tspan><tspan class="v" x="298" dy="1.25em">About 30 seconds</tspan></text></g>
+      <g class="lab" id="l2"><line class="tick" x1="264" y1="256" x2="288" y2="256"/><text x="298" y="250"><tspan x="298" dy="0">FREEFALL</tspan><tspan class="v" x="298" dy="1.25em">About 40 seconds</tspan></text></g>
       <g class="lab" id="l3"><line class="tick" x1="294" y1="340" x2="318" y2="340"/><text x="328" y="334"><tspan x="328" dy="0">PARACHUTE</tspan><tspan class="v" x="328" dy="1.25em">Opens at 3,500 ft</tspan></text></g>
       <g class="lab" id="l4"><text x="306" y="418" text-anchor="end"><tspan x="306" dy="0">LANDING</tspan><tspan class="v" x="306" dy="1.25em">Right in the landscape</tspan></text></g>
     </svg>
@@ -410,13 +431,13 @@
 </section>
 
 <!-- 07 photo -->
-<section class="slide photo right" id="wine">
+<section class="slide photo bl" id="wine">
   <div class="bg"><img src="assets/winelands-canopy.jpg" alt="Concept render: Callie flying her parachute over vineyard rows and a Cape Dutch farmhouse in the Franschhoek valley" loading="lazy"></div>
   <div class="shade"></div>
   <div class="cover rows"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="inner">
     <div class="eyebrow r">03 · South Africa</div>
-    <h2 class="r d1">Over the<br><span class="it">winelands.</span></h2>
+    <h2 class="r d1">Over the <br><span class="it">winelands.</span></h2>
     <p class="line r d2">Flying my parachute over the vineyards of Stellenbosch and Franschhoek, with the mountains right behind them.</p>
   </div>
   <div class="cap">Concept render</div>
@@ -430,7 +451,7 @@
       <h2 class="r d1">Hi, I'm<br><span class="it">Callie Rounds.</span></h2>
       <p class="line r d2">I'm a licensed skydiver, and I'll be filming every jump of this journey to share with my audience.</p>
       <div class="stats r d3">
-        <div class="stat"><b><span data-count="515" data-suffix="K+">515K+</span></b><span>Instagram followers</span></div>
+        <div class="stat"><b><span data-count="516" data-suffix="K+">516K+</span></b><span>Instagram followers</span></div>
         <div class="stat"><b><span data-count="700" data-prefix="~">~700</span></b><span>Skydives</span></div>
         <div class="stat"><b><span data-count="33">33</span></b><span>Countries filmed in</span></div>
       </div>
@@ -440,13 +461,13 @@
 </section>
 
 <!-- 09 photo -->
-<section class="slide photo right" id="cape">
+<section class="slide photo bl" id="cape">
   <div class="bg"><img src="assets/capetown-exit.jpg" alt="Concept render: Callie falling away from a helicopter above Cape Town, with Table Mountain and Lion's Head below" loading="lazy"></div>
   <div class="shade"></div>
   <div class="cover door"><i></i><i></i></div>
   <div class="inner">
     <div class="eyebrow r">04 · South Africa</div>
-    <h2 class="r d1">Ending over<br><span class="it">Cape Town.</span></h2>
+    <h2 class="r d1">Ending over <br><span class="it">Cape Town.</span></h2>
     <p class="line r d2">The last exit is above the Atlantic seaboard, with Table Mountain right in front of me.</p>
   </div>
   <div class="cap">Concept render</div>
@@ -460,10 +481,10 @@
     <g id="lander"><g transform="scale(1.7)"><path class="ln" d="M-24 -40L0 -4M24 -40L0 -4M-8 -46L0 -4M8 -46L0 -4"/><path class="can" d="M-26 -39Q0 -62 26 -39Q0 -48 -26 -39Z"/><circle class="bd" r="4.6"/></g></g>
   </svg></div>
   <div class="inner">
-    <div class="eyebrow r">December 2026 to February 2027</div>
+    <div class="eyebrow r">Filmed over three months</div>
     <h2 class="r d1">Partner on<br><span class="it">the journey.</span></h2>
     <p class="line r d2">I'm opening this journey up to a small number of partners. If you'd like to be part of it, I'd love to hear from you.</p>
-    <div class="pills r d3"><span>Namib dune sea</span><span>Skeleton Coast</span><span>Cape Winelands</span><span>Cape Town</span></div>
+    <div class="pills r d3"><span>Namib dune sea</span><span>Sandwich Harbour</span><span>Cape Winelands</span><span>Cape Town</span></div>
     <p class="sign r d4"><a class="btn" href="mailto:callierounds@gmail.com?subject=Africa%20skydive%20journey">Get in touch</a><span>Callie · <a href="https://www.instagram.com/callie.rounds/" target="_blank" rel="noopener">@callie.rounds</a></span></p>
   </div>
   <div class="note">Locations are planned and depend on permits and weather. Images marked as concept renders show how each jump is planned to look.</div>
@@ -584,9 +605,11 @@
       .fromTo('#hero h1 .ch',{y:0,rotate:0,opacity:1},{y:function(){return innerHeight*.9},rotate:function(){return gsap.utils.random(-70,70)},opacity:0,stagger:{each:.02,from:'random'},ease:'power2.in',duration:.5,immediateRender:false},.08)
       .to('#hero .frame',{opacity:.3,duration:.25},.75);
 
-    /* 02 tagline: words fall into place and hold */
-    gsap.from('#tagline .wd',{y:function(){return -innerHeight*.55},opacity:0,rotate:function(){return gsap.utils.random(-14,14)},stagger:.06,ease:'power3.out',
-      scrollTrigger:{trigger:'#tagline',start:'top 96%',end:'top 6%',scrub:.8}});
+    /* 02 tagline: the first line settles word by word, then the second */
+    var tl2=gsap.timeline({scrollTrigger:{trigger:'#tagline',start:'top 80%',end:'top 4%',scrub:.6}});
+    $$('#tagline h2 > span').forEach(function(line){
+      tl2.fromTo(line.querySelectorAll('.wd'),{y:-26,opacity:0},{y:0,opacity:1,stagger:.08,ease:'power2.out',duration:.35});
+    });
     ScrollTrigger.create({trigger:'#tagline',start:'top top',end:'+=45%',pin:true,anticipatePin:1});
 
     /* 03 dunes rise, 05 the ocean washes in, 07 vineyard rows open, 09 the helicopter door slides open */
