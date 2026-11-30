@@ -286,7 +286,11 @@
     .pills span{font-size:11.5px;padding:6px 11px}
     .sign{margin-top:26px;font-size:13.5px}
     .sign a.btn{padding:11px 18px;font-size:13px}
-    #close{padding-bottom:110px}
+    #close{padding-bottom:110px;min-height:0;padding-top:72px}
+    #tagline{min-height:64svh}
+    #who{min-height:0;padding-top:96px}
+    .stat b{font-size:34px}
+    .stat>span{font-size:8.5px;letter-spacing:.06em}
     .note{left:16px;right:24px;bottom:18px;font-size:10px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1;transform:none;filter:none}#wind{display:none}}
@@ -631,9 +635,9 @@
     /* 02 tagline: the first line settles word by word, then the second */
     var tl2=gsap.timeline({scrollTrigger:{trigger:'#tagline',start:'top 80%',end:'top 4%',scrub:.6}});
     $$('#tagline h2 > span').forEach(function(line){
-      tl2.fromTo(line.querySelectorAll('.wd'),{y:-26,opacity:0},{y:0,opacity:1,stagger:.08,ease:'power2.out',duration:.35});
+      tl2.fromTo(line.querySelectorAll('.wd'),{y:phone?-10:-26,opacity:0},{y:0,opacity:1,stagger:.08,ease:'power2.out',duration:.35});
     });
-    ScrollTrigger.create({trigger:'#tagline',start:'top top',end:'+=45%',pin:true,anticipatePin:1});
+    if(!phone)ScrollTrigger.create({trigger:'#tagline',start:'top top',end:'+=45%',pin:true,anticipatePin:1});
 
     /* 03 dunes rise, 05 the ocean washes in, 07 vineyard rows open, 09 the helicopter door slides open */
     var enter=function(id){return {trigger:id,start:'top 82%',end:'top 22%',scrub:.6}};
@@ -647,11 +651,11 @@
 
     /* 04 the route draws itself across the map */
     var rp={p:0};drawRoute(0);
-    gsap.to(rp,{p:1,ease:'none',onUpdate:function(){drawRoute(rp.p)},scrollTrigger:{trigger:'#route',start:'top top',end:'+=150%',scrub:.6,pin:true,anticipatePin:1}});
+    gsap.to(rp,{p:1,ease:'none',onUpdate:function(){drawRoute(rp.p)},scrollTrigger:{trigger:'#route',start:'top top',end:phone?'+=85%':'+=150%',scrub:.6,pin:true,anticipatePin:1}});
 
     /* 06 the helicopter flies in and the jump plays out */
-    var jp={t:0};drawJump(0);
-    gsap.to(jp,{t:1,ease:'none',onUpdate:function(){drawJump(jp.t)},scrollTrigger:{trigger:'#heli',start:'top top',end:'+=150%',scrub:.6,pin:true,anticipatePin:1}});
+    var j0=phone?.25:0,jp={t:j0};drawJump(j0);
+    gsap.fromTo(jp,{t:j0},{t:1,ease:'none',onUpdate:function(){drawJump(jp.t)},scrollTrigger:{trigger:'#heli',start:'top top',end:phone?'+=85%':'+=150%',scrub:.6,pin:true,anticipatePin:1}});
 
     addEventListener('load',function(){ScrollTrigger.refresh();onScroll()});
     ScrollTrigger.addEventListener('refresh',onScroll);
